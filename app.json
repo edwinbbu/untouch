@@ -7,9 +7,12 @@
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.untouch.app",
+      "appleTeamId": "YOUR_APPLE_TEAM_ID"
     },
     "android": {
+      "package": "com.untouch.app",
       "adaptiveIcon": {
         "backgroundColor": "#E6F4FE",
         "foregroundImage": "./assets/android-icon-foreground.png",
@@ -21,8 +24,16 @@
     "web": {
       "favicon": "./assets/favicon.png"
     },
+    "extra": {
+      "expoScreenTime": {
+        "targets": ["DeviceActivityReportExtension"],
+        "android": {
+          "features": ["usageReports"]
+        }
+      }
+    },
     "plugins": [
-      "expo-status-bar"
+      "expo-screen-time"
     ]
   }
 }
