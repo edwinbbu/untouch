@@ -9,7 +9,9 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.untouch.app",
-      "appleTeamId": "YOUR_APPLE_TEAM_ID"
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false
+      }
     },
     "android": {
       "package": "com.untouch.app",
@@ -26,14 +28,40 @@
     },
     "extra": {
       "expoScreenTime": {
-        "targets": ["DeviceActivityReportExtension"],
+        "targets": [
+          "DeviceActivityReportExtension"
+        ],
         "android": {
-          "features": ["usageReports"]
+          "features": [
+            "usageReports"
+          ]
         }
+      },
+      "eas": {
+        "build": {
+          "experimental": {
+            "ios": {
+              "appExtensions": [
+                {
+                  "targetName": "DeviceActivityReportExtension",
+                  "bundleIdentifier": "com.untouch.app.device-activity-report",
+                  "entitlements": {
+                    "com.apple.developer.family-controls": true,
+                    "com.apple.security.application-groups": [
+                      "group.com.untouch.app"
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        },
+        "projectId": "843d7e41-1df5-4f22-8cca-d508b66f064d"
       }
     },
     "plugins": [
       "expo-screen-time"
-    ]
+    ],
+    "owner": "edwinbbu"
   }
 }

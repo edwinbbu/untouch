@@ -4,6 +4,7 @@
   "main": "index.ts",
   "dependencies": {
     "expo": "^58.0.0",
+    "expo-dev-client": "~58.0.23",
     "expo-screen-time": "^0.4.0",
     "expo-status-bar": "~58.0.6",
     "react": "19.3.0",
@@ -14,10 +15,12 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
-    "start": "expo start",
+    "start": "expo start --dev-client",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "web": "expo start --web"
+    "web": "expo start --web",
+    "device:register": "eas device:create",
+    "build:ios": "eas build --platform ios --profile development"
   },
   "private": true
 }
